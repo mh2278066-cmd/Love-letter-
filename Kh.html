@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Message For You ♡</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap');
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    background: #745365;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    font-family: 'Playfair Display', serif;
+
+}
+
+.container {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    padding: 25px;
+
+    text-align: center;
+
+}
+
+.open-text {
+
+    color: #f6e8df;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 45px;
+
+    margin-bottom: 55px;
+
+    transform: rotate(-5deg);
+
+}
+
+.envelope-area {
+
+    position: relative;
+
+    width: 320px;
+
+    height: 215px;
+
+    margin: auto;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+}
+
+.envelope {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #e8d8ca;
+
+    border-radius: 8px;
+
+    box-shadow: 0 15px 35px #432d3b55;
+
+}
+
+.envelope::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #d9c4b5;
+
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+
+    z-index: 3;
+
+}
+
+.flap {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 110px;
+
+    background: #f0dfd1;
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    transform-origin: top;
+
+    transition: transform 0.8s ease;
+
+    z-index: 4;
+
+}
+
+.seal {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 85px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #87344f;
+
+    color: #e9b9bf;
+
+    border: 3px solid #70283e;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 30px;
+
+    box-shadow: 0 3px 6px #56304155;
+
+    transition: opacity .4s;
+
+}
+
+.envelope-area.open .flap {
+
+    transform: rotateX(180deg);
+
+    z-index: 1;
+
+}
+
+.envelope-area.open .seal {
+
+    opacity: 0;
+
+}
+
+/* Full letter in front of the envelope */
+
+.letter {
+
+    position: absolute;
+
+    z-index: 6;
+
+    left: 10px;
+
+    top: 10px;
+
+    width: 300px;
+
+    min-height: 310px;
+
+    background: #f5eadd;
+
+    padding: 25px 20px;
+
+    border-radius: 5px;
+
+    color: #633b4c;
+
+    opacity: 0;
+
+    transform: translateY(0);
+
+    transition: all 1s ease;
+
+    pointer-events: none;
+
+    box-shadow: 0 5px 15px #3b293522;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.envelope-area.open .letter {
+
+    opacity: 1;
+
+    transform: translateY(-330px);
+
+    transition-delay: .6s;
+
+    pointer-events: auto;
+
+}
+
+.letter h2 {
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 32px;
+
+    color: #87344f;
+
+    margin-bottom: 20px;
+
+}
+
+.letter p {
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    font-style: italic;
+
+}
+
+.love {
+
+    margin-top: 22px;
+
+    color: #87344f;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+}
+
+.hint {
+
+    color: #f4e4df;
+
+    font-size: 13px;
+
+    margin-top: 65px;
+
+    letter-spacing: 1px;
+
+    opacity: .85;
+
+}
+
+.heart {
+
+    position: absolute;
+
+    color: #d9a9b5;
+
+    opacity: .6;
+
+    animation: float 4s infinite ease-in-out;
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .envelope-area {
+
+        transform: scale(.9);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="heart" style="top:15%;left:12%;font-size:20px;">♡</div>
+
+<div class="heart" style="top:75%;right:12%;font-size:25px;">♡</div>
+
+<div class="heart" style="top:30%;right:10%;font-size:16px;">♡</div>
+
+<div class="container">
+
+    <div class="open-text">open me!</div>
+
+    <div class="envelope-area" id="envelope">
+
+        <div class="envelope"></div>
+
+        <div class="letter">
+
+            <h2>To my sweet man ♡</h2>
+
+            <p>
+
+                I’m always proud of you, and i’ll always
+
+                be by your side and support you,
+
+                you’ve done a great job so far and
+
+                ik you’ll always be this great!
+
+            </p>
+
+            <div class="love">
+
+                I LOVE YOU BABY. ♡
+
+            </div>
+
+        </div>
+
+        <div class="flap"></div>
+
+        <div class="seal">♡</div>
+
+    </div>
+
+    <div class="hint" id="hint">
+
+        tap the envelope to open ♡
+
+    </div>
+
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+
+const hint = document.getElementById("hint");
+
+envelope.addEventListener("click", function() {
+
+    envelope.classList.toggle("open");
+
+    if (envelope.classList.contains("open")) {
+
+        hint.innerText = "a little reminder that you're loved ♡";
+
+    } else {
+
+        hint.innerText = "tap the envelope to open ♡";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
